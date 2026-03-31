@@ -3,8 +3,6 @@ Pydantic schemas for API request/response validation
 """
 
 from pydantic import BaseModel, EmailStr
-from typing import Optional
-from datetime import datetime
 from models import UserRole, UserStatus, SubscriptionPlan, SubscriptionStatus
 
 
@@ -15,6 +13,10 @@ class UserBase(BaseModel):
     role: UserRole = UserRole.USER
 
 
+
+
+
+
 class UserCreate(UserBase):
     password: str
     company_id: Optional[int] = None
@@ -22,7 +24,6 @@ class UserCreate(UserBase):
 
 class UserUpdate(BaseModel):
     name: Optional[str] = None
-    email: Optional[EmailStr] = None
     role: Optional[UserRole] = None
     status: Optional[UserStatus] = None
     company_id: Optional[int] = None
